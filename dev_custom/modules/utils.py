@@ -23,7 +23,7 @@ def export_customizations(
 	custom = {
 		"custom_fields": frappe.get_all("Custom Field", fields="*", filters={"dt": doctype, "module": module}, order_by="name"),
 		"property_setters": frappe.get_all(
-			"Property Setter", fields="*", filters={"doc_type": doctype, "module": module}, order_by="name"
+			"Property Setter", fields="*", filters={"doc_type": doctype}, order_by="name"
 		),
 		"custom_perms": [],
 		"links": frappe.get_all("DocType Link", fields="*", filters={"parent": doctype}, order_by="name"),
