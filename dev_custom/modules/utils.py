@@ -38,7 +38,7 @@ def export_customizations(
 
 	# also update the custom fields and property setters for all child tables
 	for d in frappe.get_meta(doctype).get_table_fields():
-		export_customizations(module, d.options, sync_on_migrate, with_permissions)
+		export_customizations(module, d.options, sync_on_migrate, with_permissions, message)
 
 	folder_path = os.path.join(get_module_path(module), "custom")
 	if not os.path.exists(folder_path):

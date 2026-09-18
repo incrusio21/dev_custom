@@ -6,6 +6,8 @@ from frappe import _
 from  frappe.custom.doctype.custom_field.custom_field import CustomField
 from frappe.utils import cstr, random_string
 
+from dev_custom.modules.utils import export_customizations
+
 class CustomField(CustomField):
     
     def set_fieldname(self):
@@ -43,15 +45,10 @@ class CustomField(CustomField):
 
     def validate(self):
         super().validate()
-        from dev_custom.modules.utils import export_customizations
-        default_module = frappe.db.get_single_value("Developer Setting","default_module")
-        if self.module:
-            export_customizations(self.module, self.dt, 1, 1, 1)
-        if default_module:
-            export_customizations(default_module, self.dt, 1, 1, 1)
 
+        if not frappe.flags.in_migrate:
+            default_module = frappe.db.get_single_value("Developer Setting","default_module")
+            export_customizations(self.module or default_module, self.dt, 1, 1, 1)
 
-
-def export_custom(doc,method):
-    from dev_custom.modules.utils import export_customizations
+def export_custom(doc, method):
     export_customizations(doc.module, doc.dt, 1, 1, 1)
