@@ -23,6 +23,8 @@ class CustomizeForm(CustomizeForm):
             return
 
         self.flags.module = module
+        if not module:
+            frappe.throw("Please Set Module First")
 
         validate_series(self, self.autoname, self.doc_type)
         validate_autoincrement_autoname(self)
